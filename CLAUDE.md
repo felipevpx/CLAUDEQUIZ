@@ -18,14 +18,13 @@ npm run test           # Vitest
 npx vitest run src/lib/scoring.test.ts      # single test file
 npx vitest run -t "nome do teste"           # single test by name
 npm run lint           # oxlint --deny-warnings
-npm run format         # prettier
-
-supabase start && supabase db reset         # local Supabase with migrations applied
-supabase db push                            # apply migrations to the linked project
+npm run format         # prettier (format:check in CI)
+npm run build:questions   # scripts/questions-source.mjs → src/data/questions.json + docs/questions-review.md
 ```
 
-Node.js is a portable install at `%LOCALAPPDATA%
-odejs` (on the user PATH). A shell started before the install may need it prepended: `export PATH="/c/Users/FELIPE LOJA/AppData/Local/nodejs:$PATH"`.
+There is no local Supabase (no Docker/Supabase CLI on this machine). Validate SQL by running `supabase/tests/leaderboard_checks.sql` in the Supabase SQL Editor after the migration; it runs as `anon` inside a rolled-back transaction.
+
+Node.js is a portable install at `%LOCALAPPDATA%/nodejs` (on the user PATH). A shell started before the install may need it prepended: `export PATH="/c/Users/FELIPE LOJA/AppData/Local/nodejs:$PATH"`.
 
 ## Architecture (the big picture)
 
@@ -42,14 +41,15 @@ odejs` (on the user PATH). A shell started before the install may need it prepen
 
 **Timer** (`useTimer`): wall-clock based (not tick counting), 20 s, pauses on `visibilitychange`, and is stopped during feedback.
 
-**Question bank** (`src/data/questions.json`): bundled at build time, 60 questions (20 per level), each with a `sourceUrl` to the official Claude Code docs. `validateQuestions.test.ts` enforces the schema and balance rules in PRD §6.5. Content rules are in PRD §6.1: verify facts against the current docs, and avoid volatile facts (prices, limits, versions). Every content change must regenerate `docs/questions-review.md` for human review.
+**Question bank:** edit `scripts/questions-source.mjs` (compact rows), never `src/data/questions.json` directly. `npm run build:questions` regenerates the JSON and `docs/questions-review.md`. 60 questions (20 per level, 10 true / 10 false), each with a `sourceUrl` under `https://code.claude.com/docs/en/<page>` (no `.md`). `validateQuestions.test.ts` enforces the schema and balance rules in PRD §6.5. Content rules are in PRD §6.1: verify facts against the current docs, and avoid volatile facts (prices, limits, versions).
 
 **Leaderboard / Supabase** (`supabase/migrations/`, `src/lib/supabase.ts`, `src/lib/leaderboard.ts`):
 - The client only ever uses the `anon` key. RLS allows `select` only. **All writes go through the `submit_score` RPC** (`security definer`), which validates input and rate-limits. Never add an insert policy.
-- Reads go through the `leaderboard_all` / `leaderboard_week` views (`security_invoker = true`), which expose a `position` column.
+- Reads go through the `leaderboard_all` / `leaderboard_week` views (`security_invoker = true`), which expose a `position` column. `submit_score` returns `(entry_id, entry_rank)`; its rank must match the views' order (`score desc, correct_count desc, created_at asc`).
+- The migration in `supabase/migrations/` is the canonical SQL; the SQL in PRD §5.7 is an earlier draft.
 - `@supabase/supabase-js` must be **dynamically imported** (bundle budget < 150 KB gzip).
 - **The quiz must work with Supabase down or with the env vars missing**: hide the ranking UI when `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are absent, and never let a leaderboard error block gameplay.
-- Nickname validation (3–20 chars, an allowed character set, a blocklist) exists both in `src/lib/nickname.ts` and in the DB `check`: keep them in sync.
+- Nickname length, trimming and the allowed character set (`^[A-Za-z0-9À-ÖØ-öø-ÿ _.-]+$`, explicit ranges, not `[[:alnum:]]`) exist both in `src/lib/nickname.ts` and in the DB `check`: keep them in sync. The blocklist (`src/lib/nicknameBlocklist.ts`) is client-only and has two tiers: substring terms and whole-word terms, to avoid false positives like "computador".
 - Do not create Supabase or Vercel projects yourself; provide the migrations, `.env.example` and README steps.
 
 **Analytics:** `@vercel/analytics` custom events go through `src/lib/analytics.ts` (event list in PRD RF-08). Never send the nickname.

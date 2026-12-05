@@ -9,7 +9,9 @@ const CATEGORIES = {
   automacao: 'Automação e SDK',
 }
 
-const questions = JSON.parse(readFileSync(new URL('../src/data/questions.json', import.meta.url), 'utf8'))
+const questions = JSON.parse(
+  readFileSync(new URL('../src/data/questions.json', import.meta.url), 'utf8'),
+)
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 const lines = [

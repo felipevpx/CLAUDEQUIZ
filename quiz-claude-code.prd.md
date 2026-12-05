@@ -209,7 +209,7 @@ Nenhum dado pessoal é enviado ao analytics (o nickname **não** vai nos eventos
 │   │   ├── supabase.ts          # cliente Supabase (import dinâmico, singleton)
 │   │   ├── leaderboard.ts       # submitScore(), fetchLeaderboard(), getRank()
 │   │   ├── nickname.ts          # validação de nickname
-│   │   ├── nicknameBlocklist.ts # lista de termos bloqueados
+│   │   ├── nicknameBlocklist.ts # termos bloqueados (em qualquer posição / só palavra inteira)
 │   │   └── validateQuestions.ts # validação do banco (usado em teste)
 │   ├── state/
 │   │   └── quizReducer.ts       # máquina de estados do quiz
@@ -338,7 +338,7 @@ VITE_SUPABASE_ANON_KEY=<anon-public-key>
 ```
 Se as variáveis não existirem, esconder os botões de ranking (o quiz continua funcionando).
 
-**Migration `supabase/migrations/0001_leaderboard.sql`** (referência; ajustar se necessário):
+**Migration `supabase/migrations/0001_leaderboard.sql`.** O SQL abaixo é o rascunho original. A versão canônica é o arquivo da migration, que corrige: (1) as colunas de saída de `submit_score` passaram a se chamar `entry_id`/`entry_rank`, para evitar conflito com a coluna `id` no PL/pgSQL; (2) o rank devolvido considera o desempate por `created_at`, igual às views; (3) há `grant select` explícito nas views; (4) a regex do nickname usa faixas explícitas (`A-Za-z0-9À-ÖØ-öø-ÿ`) em vez de `[[:alnum:]]`, para não depender do locale do banco. Testes SQL: `supabase/tests/leaderboard_checks.sql`.
 ```sql
 create table public.scores (
   id            uuid primary key default gen_random_uuid(),
@@ -479,6 +479,9 @@ create or replace view public.leaderboard_week with (security_invoker = true) as
   }
 ]
 ```
+
+### 6.4.1 Onde editar
+As perguntas são escritas em `scripts/questions-source.mjs` e `npm run build:questions` gera `src/data/questions.json` e `docs/questions-review.md`. As URLs seguem o formato `https://code.claude.com/docs/en/<página>`.
 
 ### 6.5 Validação automática do banco
 Criar um teste (`validateQuestions.test.ts`) que falhe se:
