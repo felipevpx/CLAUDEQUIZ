@@ -1,326 +1,542 @@
 [
   {
-    "id": "tmp001",
+    "id": "q001",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 1 do nível iniciante.",
+    "statement": "O Claude Code consegue ler o seu código, editar arquivos e executar comandos.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "explanation": "O Claude Code é uma ferramenta agêntica de programação: ele lê a base de código, edita arquivos e roda comandos para concluir tarefas.",
     "sourceUrl": "https://code.claude.com/docs/en/overview"
   },
   {
-    "id": "tmp002",
+    "id": "q002",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 2 do nível iniciante.",
+    "statement": "O Claude Code só consegue ler e explicar código; ele não cria nem edita arquivos.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "explanation": "Falso. Além de ler, ele edita código, cria arquivos novos, renomeia e reorganiza arquivos do projeto.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  },
+  {
+    "id": "q003",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "O Claude Code pode ser usado no terminal, em extensões de IDE, em um app desktop e na web.",
+    "answer": true,
+    "explanation": "A documentação lista essas superfícies, e todas usam o mesmo motor do Claude Code, com as mesmas configurações e o mesmo CLAUDE.md.",
     "sourceUrl": "https://code.claude.com/docs/en/overview"
   },
   {
-    "id": "tmp003",
+    "id": "q004",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "Para usar o app desktop do Claude Code, é preciso instalar a CLI separadamente.",
+    "answer": false,
+    "explanation": "Falso. O app desktop já inclui o Claude Code, então não é necessário instalar a CLI à parte.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "q005",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 3 do nível iniciante.",
+    "statement": "O Claude Code também ajuda em tarefas que vão além de programar, desde que possam ser feitas pela linha de comando.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "explanation": "A documentação diz que ele pode ajudar com qualquer coisa que você faria pela linha de comando, não só escrever código.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  },
+  {
+    "id": "q006",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "O Claude Code trabalha diretamente com git: prepara mudanças, escreve mensagens de commit e abre pull requests.",
+    "answer": true,
+    "explanation": "A integração com git é nativa: ele pode preparar mudanças (stage), escrever mensagens de commit e abrir pull requests.",
     "sourceUrl": "https://code.claude.com/docs/en/overview"
   },
   {
-    "id": "tmp004",
+    "id": "q007",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 4 do nível iniciante.",
+    "statement": "O Claude Code é um modelo de IA próprio, diferente dos modelos Claude.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Ele usa os modelos Claude para raciocinar. O Claude Code é a camada em volta do modelo que fornece as ferramentas e gerencia o contexto.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
   },
   {
-    "id": "tmp005",
+    "id": "q008",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 5 do nível iniciante.",
+    "statement": "Ao receber uma tarefa, o Claude Code trabalha em três fases: reunir contexto, agir e verificar os resultados.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Esse é o loop agêntico descrito na documentação: ele coleta contexto, toma ações e verifica o resultado, repetindo conforme necessário.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
   },
   {
-    "id": "tmp006",
+    "id": "q009",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "Você precisa colar o conteúdo dos arquivos na conversa para o Claude Code conhecer o seu projeto.",
+    "answer": false,
+    "explanation": "Falso. O Claude Code lê os arquivos do projeto sozinho, conforme precisa, sem que você adicione o contexto manualmente.",
+    "sourceUrl": "https://code.claude.com/docs/en/quickstart"
+  },
+  {
+    "id": "q010",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "Você pode interromper o Claude Code a qualquer momento para mudar a direção do trabalho.",
+    "answer": true,
+    "explanation": "A documentação diz que você pode interromper em qualquer ponto para redirecionar o Claude.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  },
+  {
+    "id": "q011",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 6 do nível iniciante.",
+    "statement": "Cada nova sessão do Claude Code começa com todo o histórico de conversa das sessões anteriores.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Cada sessão nova começa com uma janela de contexto limpa. O que persiste entre sessões vem de arquivos como o CLAUDE.md.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
   },
   {
-    "id": "tmp007",
+    "id": "q012",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 7 do nível iniciante.",
+    "statement": "Na versão web do Claude Code, as tarefas continuam rodando mesmo depois que você se desconecta.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "A versão web roda na nuvem, por isso o trabalho segue mesmo com o seu computador desconectado.",
+    "sourceUrl": "https://code.claude.com/docs/en/platforms"
   },
   {
-    "id": "tmp008",
+    "id": "q013",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 8 do nível iniciante.",
+    "statement": "No modo Manual, o Claude Code edita arquivos e executa comandos de shell sem pedir permissão.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. No modo Manual, ele pede permissão antes de editar arquivos e rodar comandos. Você pode aprovar uma vez ou liberar daí em diante.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
   },
   {
-    "id": "tmp009",
+    "id": "q014",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 9 do nível iniciante.",
+    "statement": "A responsabilidade de revisar o código e os comandos propostos antes de aprovar é do usuário.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "A página de segurança é clara: você é responsável por revisar, com atenção à segurança, o código e os comandos propostos antes de aprovar.",
+    "sourceUrl": "https://code.claude.com/docs/en/security"
   },
   {
-    "id": "tmp010",
+    "id": "q015",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 10 do nível iniciante.",
+    "statement": "As proteções contra prompt injection deixam o Claude Code totalmente imune a esse tipo de ataque.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Existem várias proteções, mas a documentação lembra que nenhum sistema é completamente imune a todos os ataques.",
+    "sourceUrl": "https://code.claude.com/docs/en/security"
   },
   {
-    "id": "tmp011",
+    "id": "q016",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 11 do nível iniciante.",
+    "statement": "Sob termos comerciais, a Anthropic não treina modelos com o código ou os prompts enviados ao Claude Code.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Para contas comerciais, a política é não usar esses dados para treinar modelos generativos. Em contas de consumidor, o usuário escolhe se permite esse uso.",
+    "sourceUrl": "https://code.claude.com/docs/en/data-usage"
   },
   {
-    "id": "tmp012",
+    "id": "q017",
     "level": "iniciante",
     "category": "negocio",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 12 do nível iniciante.",
+    "statement": "Os checkpoints do Claude Code substituem o git como controle de versão.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Checkpoints são separados do git e servem para desfazer rápido. Para histórico permanente e colaboração, continue usando o git.",
+    "sourceUrl": "https://code.claude.com/docs/en/checkpointing"
   },
   {
-    "id": "tmp013",
+    "id": "q018",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "O Claude Code registra automaticamente as edições de arquivos que ele faz, permitindo voltar a um estado anterior.",
+    "answer": true,
+    "explanation": "Os checkpoints rastreiam as edições do Claude enquanto você trabalha, e você pode voltar (rewind) a um ponto anterior.",
+    "sourceUrl": "https://code.claude.com/docs/en/checkpointing"
+  },
+  {
+    "id": "q019",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "Os checkpoints também desfazem ações em sistemas remotos, como deploys, bancos de dados e APIs.",
+    "answer": false,
+    "explanation": "Falso. Ações que afetam sistemas remotos (bancos de dados, APIs, deploys) não podem ser desfeitas por checkpoints.",
+    "sourceUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  },
+  {
+    "id": "q020",
+    "level": "iniciante",
+    "category": "uso-basico",
+    "statement": "Como o Claude Code roda no seu computador, o modelo de IA também roda inteiramente na sua máquina.",
+    "answer": false,
+    "explanation": "Falso. A ferramenta roda localmente, mas o raciocínio é feito pelos modelos Claude: prompts e respostas trafegam pela rede.",
+    "sourceUrl": "https://code.claude.com/docs/en/data-usage"
+  },
+  {
+    "id": "q021",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 1 do nível intermediario.",
+    "statement": "O comando /init gera automaticamente um arquivo CLAUDE.md inicial para o projeto.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "O /init analisa o projeto e cria um CLAUDE.md inicial, que você pode refinar com as convenções do time.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
   },
   {
-    "id": "tmp014",
+    "id": "q022",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 2 do nível intermediario.",
+    "statement": "As instruções do CLAUDE.md são configuração imposta: o Claude nunca consegue descumpri-las.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. O CLAUDE.md é contexto que o Claude lê no início da sessão, não uma configuração imposta. Para regras garantidas, use permissões ou hooks.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
   },
   {
-    "id": "tmp015",
+    "id": "q023",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 3 do nível intermediario.",
+    "statement": "Um CLAUDE.md pode importar outros arquivos usando a sintaxe @caminho/do/arquivo.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "A documentação de memória mostra que arquivos CLAUDE.md podem incluir outros arquivos com @path/to/import.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
   },
   {
-    "id": "tmp016",
+    "id": "q024",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 4 do nível intermediario.",
+    "statement": "O arquivo CLAUDE.local.md deve ser versionado no git para compartilhar preferências com o time.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. O CLAUDE.local.md é para preferências pessoais do projeto e deve ir para o .gitignore. O compartilhado é o CLAUDE.md.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
   },
   {
-    "id": "tmp017",
+    "id": "q025",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 5 do nível intermediario.",
+    "statement": "O comando /clear inicia uma conversa nova, mas mantém a memória do projeto.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "O /clear limpa o contexto da conversa para começar outra tarefa, mantendo a memória do projeto, como o CLAUDE.md.",
+    "sourceUrl": "https://code.claude.com/docs/en/commands"
   },
   {
-    "id": "tmp018",
+    "id": "q026",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 6 do nível intermediario.",
+    "statement": "Os comandos /clear e /compact fazem a mesma coisa.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. O /clear começa do zero. O /compact resume a conversa até aqui para liberar contexto e continuar a mesma conversa.",
+    "sourceUrl": "https://code.claude.com/docs/en/commands"
   },
   {
-    "id": "tmp019",
+    "id": "q027",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 7 do nível intermediario.",
+    "statement": "Na CLI, o atalho Shift+Tab alterna entre os modos de permissão.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Shift+Tab percorre os modos de permissão disponíveis, como default, acceptEdits e plan.",
+    "sourceUrl": "https://code.claude.com/docs/en/permission-modes"
   },
   {
-    "id": "tmp020",
+    "id": "q028",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 8 do nível intermediario.",
+    "statement": "No plan mode, o Claude já edita os arquivos assim que encontra a mudança necessária.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. No plan mode o Claude lê, explora e propõe um plano, mas não edita o código-fonte até o plano ser aprovado.",
+    "sourceUrl": "https://code.claude.com/docs/en/permission-modes"
   },
   {
-    "id": "tmp021",
+    "id": "q029",
+    "level": "intermediario",
+    "category": "avancado",
+    "statement": "As regras de permissão são avaliadas na ordem deny, ask e allow, e uma regra allow não abre exceção em um deny.",
+    "answer": true,
+    "explanation": "A documentação de permissões define essa ordem e afirma que uma regra allow não pode abrir exceção em uma regra deny.",
+    "sourceUrl": "https://code.claude.com/docs/en/permissions"
+  },
+  {
+    "id": "q030",
+    "level": "intermediario",
+    "category": "avancado",
+    "statement": "O modo bypassPermissions ignora também as regras deny configuradas.",
+    "answer": false,
+    "explanation": "Falso. Regras deny bloqueiam em todos os modos, inclusive no bypassPermissions, que é indicado só para containers e VMs isolados.",
+    "sourceUrl": "https://code.claude.com/docs/en/permission-modes"
+  },
+  {
+    "id": "q031",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 9 do nível intermediario.",
+    "statement": "O comando claude --continue reabre a sessão mais recente do diretório atual.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "O --continue retoma direto a última sessão daquela pasta. Para escolher em uma lista, use --resume.",
+    "sourceUrl": "https://code.claude.com/docs/en/sessions"
   },
   {
-    "id": "tmp022",
+    "id": "q032",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 10 do nível intermediario.",
+    "statement": "O comando claude --continue abre uma lista para você escolher qual sessão retomar.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Quem abre o seletor de sessões é o claude --resume. O --continue reabre direto a sessão mais recente da pasta.",
+    "sourceUrl": "https://code.claude.com/docs/en/sessions"
   },
   {
-    "id": "tmp023",
+    "id": "q033",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 11 do nível intermediario.",
+    "statement": "No modo interativo, começar a mensagem com ! executa um comando de shell direto, sem passar pelo Claude.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "O prefixo ! roda o comando no shell diretamente, sem que o Claude precise interpretar o pedido.",
+    "sourceUrl": "https://code.claude.com/docs/en/interactive-mode"
   },
   {
-    "id": "tmp024",
+    "id": "q034",
     "level": "intermediario",
     "category": "uso-basico",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 12 do nível intermediario.",
+    "statement": "O arquivo .claude/settings.local.json é feito para ser commitado e compartilhado com o time.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Ele guarda configurações pessoais do projeto, e o Claude Code o mantém fora do git. O compartilhado é o .claude/settings.json.",
+    "sourceUrl": "https://code.claude.com/docs/en/settings"
   },
   {
-    "id": "tmp025",
-    "level": "avancado",
+    "id": "q035",
+    "level": "intermediario",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 1 do nível avancado.",
+    "statement": "Configurações gerenciadas pela organização (managed) têm a maior precedência e não podem ser sobrescritas pelo usuário.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Na ordem de precedência, managed vem primeiro: nada nos seus arquivos de configuração ou no --settings sobrescreve uma chave gerenciada.",
+    "sourceUrl": "https://code.claude.com/docs/en/settings"
   },
   {
-    "id": "tmp026",
-    "level": "avancado",
-    "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 2 do nível avancado.",
+    "id": "q036",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "Apertar Esc duas vezes é o jeito de interromper o Claude no meio de uma resposta.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Um Esc já interrompe. O Esc duplo limpa o texto digitado ou, com o campo vazio, abre o menu de rewind.",
+    "sourceUrl": "https://code.claude.com/docs/en/interactive-mode"
   },
   {
-    "id": "tmp027",
-    "level": "avancado",
+    "id": "q037",
+    "level": "intermediario",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 3 do nível avancado.",
+    "statement": "As regras de permissão são aplicadas pelo próprio Claude Code, e não pelo modelo.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "A documentação afirma que as regras são impostas pelo Claude Code, de forma independente do que o modelo decide.",
+    "sourceUrl": "https://code.claude.com/docs/en/permissions"
   },
   {
-    "id": "tmp028",
-    "level": "avancado",
+    "id": "q038",
+    "level": "intermediario",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 4 do nível avancado.",
+    "statement": "O modo auto garante que nenhuma ação arriscada será executada.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. O modo auto reduz as solicitações de permissão, mas a documentação diz que ele não garante segurança.",
+    "sourceUrl": "https://code.claude.com/docs/en/permission-modes"
   },
   {
-    "id": "tmp029",
-    "level": "avancado",
-    "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 5 do nível avancado.",
+    "id": "q039",
+    "level": "intermediario",
+    "category": "automacao",
+    "statement": "A flag -p (ou --print) executa o Claude Code de forma não interativa.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Com claude -p \"prompt\" ele processa o pedido e encerra, sem abrir a sessão interativa: a base do uso em scripts e CI.",
+    "sourceUrl": "https://code.claude.com/docs/en/headless"
   },
   {
-    "id": "tmp030",
-    "level": "avancado",
-    "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 6 do nível avancado.",
+    "id": "q040",
+    "level": "intermediario",
+    "category": "automacao",
+    "statement": "No modo -p, a flag --allowedTools impede o uso de qualquer ferramenta que não esteja na lista.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. O --allowedTools libera as ferramentas listadas sem pedir permissão. Ferramentas fora da lista ainda rodam se não precisarem de aprovação.",
+    "sourceUrl": "https://code.claude.com/docs/en/headless"
   },
   {
-    "id": "tmp031",
+    "id": "q041",
     "level": "avancado",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 7 do nível avancado.",
+    "statement": "Hooks são sugestões que o modelo pode decidir ignorar.",
+    "answer": false,
+    "explanation": "Falso. Hooks são comandos executados pelo Claude Code em pontos do ciclo de vida, garantindo que certas ações sempre aconteçam, sem depender do modelo.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks-guide"
+  },
+  {
+    "id": "q042",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "O hook PreToolUse é disparado antes da execução de uma ferramenta e pode bloqueá-la.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "PreToolUse roda antes da chamada da ferramenta e pode impedir que ela aconteça, por exemplo para barrar comandos perigosos.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks"
   },
   {
-    "id": "tmp032",
+    "id": "q043",
     "level": "avancado",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 8 do nível avancado.",
-    "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
-  },
-  {
-    "id": "tmp033",
-    "level": "avancado",
-    "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 9 do nível avancado.",
+    "statement": "Um hook PreToolUse pode bloquear uma ação saindo com código 2 e escrevendo o motivo no stderr.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "O exit code 2 bloqueia a ação e o motivo no stderr volta para o Claude. Outra opção é sair com 0 e devolver JSON com permissionDecision \"deny\".",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks-guide"
   },
   {
-    "id": "tmp034",
+    "id": "q044",
     "level": "avancado",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 10 do nível avancado.",
+    "statement": "Se um hook PreToolUse sai com código 0, a chamada da ferramenta é aprovada automaticamente.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. Exit 0 não aprova a chamada: ela segue o fluxo normal de permissões. Para aprovar ou negar, o hook devolve uma decisão em JSON.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks-guide"
   },
   {
-    "id": "tmp035",
+    "id": "q045",
     "level": "avancado",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 11 do nível avancado.",
+    "statement": "Um hook PostToolUse pode impedir que a ferramenta seja executada.",
+    "answer": false,
+    "explanation": "Falso. O PostToolUse dispara depois que a ferramenta já rodou com sucesso. Para bloquear antes, use o PreToolUse.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks"
+  },
+  {
+    "id": "q046",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Quando vários hooks PreToolUse decidem sobre a mesma chamada, vale a decisão mais restritiva.",
     "answer": true,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "A ordem de prioridade é deny, defer, ask e allow: um allow de um hook não derruba o deny de outro.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks-guide"
   },
   {
-    "id": "tmp036",
+    "id": "q047",
     "level": "avancado",
     "category": "avancado",
-    "statement": "[PROVISÓRIA] Afirmação de exemplo 12 do nível avancado.",
+    "statement": "O MCP (Model Context Protocol) é um padrão aberto para conectar o Claude Code a ferramentas e fontes de dados externas.",
+    "answer": true,
+    "explanation": "O MCP é um padrão open source de integração entre IA e ferramentas. Com ele, o Claude Code acessa bancos, APIs, issue trackers e mais.",
+    "sourceUrl": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "q048",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "O transporte SSE é o recomendado para conectar servidores MCP remotos.",
     "answer": false,
-    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
-    "sourceUrl": "https://code.claude.com/docs/en/overview"
+    "explanation": "Falso. O transporte SSE está obsoleto (deprecated). O recomendado para servidores MCP remotos é o HTTP.",
+    "sourceUrl": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "q049",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Por padrão, claude mcp add salva o servidor no escopo de projeto, no arquivo .mcp.json.",
+    "answer": false,
+    "explanation": "Falso. O padrão é o escopo local. Para gravar no .mcp.json do projeto, use --scope project; para todos os seus projetos, --scope user.",
+    "sourceUrl": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "q050",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Para compartilhar um servidor MCP com o time, basta declará-lo no .mcp.json na raiz do projeto e commitar.",
+    "answer": true,
+    "explanation": "Servidores de escopo de projeto ficam na chave mcpServers do .mcp.json. Cada pessoa aprova o servidor antes de ele conectar.",
+    "sourceUrl": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "q051",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Subagentes compartilham a mesma janela de contexto da conversa principal.",
+    "answer": false,
+    "explanation": "Falso. Cada subagente roda na própria janela de contexto, com system prompt e acesso a ferramentas próprios, o que preserva o contexto principal.",
+    "sourceUrl": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+    "id": "q052",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Subagentes de projeto são arquivos Markdown com frontmatter YAML na pasta .claude/agents/.",
+    "answer": true,
+    "explanation": "Os de projeto ficam em .claude/agents/ e os pessoais em ~/.claude/agents/. No frontmatter, só name e description são obrigatórios.",
+    "sourceUrl": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+    "id": "q053",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Diferente do CLAUDE.md, o conteúdo completo de uma skill só é carregado quando ela é usada.",
+    "answer": true,
+    "explanation": "O corpo do SKILL.md entra no contexto apenas quando a skill é usada, o que permite ter muitas skills sem pesar no contexto.",
+    "sourceUrl": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "id": "q054",
+    "level": "avancado",
+    "category": "automacao",
+    "statement": "Uma execução com claude -p ignora os hooks e os servidores MCP configurados no projeto.",
+    "answer": false,
+    "explanation": "Falso. Sem a flag --bare, o claude -p roda os hooks do .claude/settings.json e conecta os servidores MCP do .mcp.json do projeto.",
+    "sourceUrl": "https://code.claude.com/docs/en/headless"
+  },
+  {
+    "id": "q055",
+    "level": "avancado",
+    "category": "automacao",
+    "statement": "No modo -p, a saída pode ser em texto, json ou stream-json.",
+    "answer": true,
+    "explanation": "O --output-format aceita text (padrão), json e stream-json, que entrega JSON delimitado por linha em tempo real.",
+    "sourceUrl": "https://code.claude.com/docs/en/headless"
+  },
+  {
+    "id": "q056",
+    "level": "avancado",
+    "category": "automacao",
+    "statement": "Na GitHub Action do Claude Code, o gatilho padrão é mencionar @claude em um comentário de issue ou pull request.",
+    "answer": true,
+    "explanation": "No modo interativo, a action espera a frase de gatilho, que por padrão é @claude.",
+    "sourceUrl": "https://code.claude.com/docs/en/github-actions"
+  },
+  {
+    "id": "q057",
+    "level": "avancado",
+    "category": "automacao",
+    "statement": "O comando /install-github-app funciona com qualquer instância do GitHub, inclusive GitHub Enterprise Server.",
+    "answer": false,
+    "explanation": "Falso. A documentação diz que o /install-github-app funciona apenas com repositórios do github.com.",
+    "sourceUrl": "https://code.claude.com/docs/en/github-actions"
+  },
+  {
+    "id": "q058",
+    "level": "avancado",
+    "category": "automacao",
+    "statement": "O Claude Agent SDK está disponível apenas em Python.",
+    "answer": false,
+    "explanation": "Falso. O Agent SDK é programável em Python e em TypeScript.",
+    "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/overview"
+  },
+  {
+    "id": "q059",
+    "level": "avancado",
+    "category": "automacao",
+    "statement": "O Agent SDK oferece as mesmas ferramentas, o loop agêntico e o gerenciamento de contexto que movem o Claude Code.",
+    "answer": true,
+    "explanation": "O SDK expõe a mesma base do Claude Code como biblioteca, para você construir agentes próprios.",
+    "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/overview"
+  },
+  {
+    "id": "q060",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "Uma sessão iniciada com claude --worktree pode editar livremente os arquivos do checkout principal.",
+    "answer": false,
+    "explanation": "Falso. A sessão roda em um git worktree isolado, e o Claude Code bloqueia Edit e Write que apontem para o checkout principal.",
+    "sourceUrl": "https://code.claude.com/docs/en/worktrees"
   }
 ]

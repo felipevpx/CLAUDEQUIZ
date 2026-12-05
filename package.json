@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "lint": "oxlint --deny-warnings",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:questions": "node scripts/build-questions.mjs && node scripts/generate-review.mjs",
+    "review:questions": "node scripts/generate-review.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -33,7 +35,6 @@
     "oxlint": "^1.94.0",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

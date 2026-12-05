@@ -3,3 +3,4 @@ node_modules
 coverage
 *.md
 package-lock.json
+scripts/questions-source.mjs
