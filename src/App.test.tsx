@@ -2,6 +2,18 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import App from './App'
 import { makeBank } from './test/factories'
 
+// Nenhum teste deste arquivo deve acessar a rede.
+vi.mock('./lib/leaderboard', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./lib/leaderboard')>()
+  return {
+    ...actual,
+    fetchLeaderboard: vi.fn().mockResolvedValue([]),
+    getEntry: vi.fn().mockResolvedValue(null),
+    submitScore: vi.fn(),
+    countEntries: vi.fn(),
+  }
+})
+
 const bank = makeBank(12)
 const byStatement = new Map(bank.map((q) => [q.statement, q]))
 
@@ -116,6 +128,38 @@ describe('App: fluxo do quiz', () => {
       fireEvent.keyDown(document.body, { key: 'Enter' })
     }
     fireEvent.click(screen.getByRole('button', { name: 'Início' }))
+    expect(screen.getByRole('button', { name: 'Começar' })).toBeInTheDocument()
+  })
+})
+
+describe('App: ranking', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('sem variáveis do Supabase, os botões de ranking não aparecem', () => {
+    vi.stubEnv('VITE_SUPABASE_URL', '')
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', '')
+    render(<App bank={bank} />)
+    expect(screen.queryByRole('button', { name: /ranking/i })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    for (let i = 0; i < 10; i++) {
+      fireEvent.keyDown(window, { key: 'v' })
+      fireEvent.keyDown(document.body, { key: 'Enter' })
+    }
+    expect(screen.getByRole('heading', { name: /Você fez/ })).toBeInTheDocument()
+    expect(screen.queryByText(/Salvar no ranking/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /ranking/i })).not.toBeInTheDocument()
+  })
+
+  it('com variáveis, o ranking abre do início e volta', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://exemplo.supabase.co')
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon')
+    render(<App bank={bank} />)
+    fireEvent.click(screen.getByRole('button', { name: /Ver ranking/ }))
+    expect(screen.getByRole('heading', { name: /Ranking global/ })).toBeInTheDocument()
+    expect(await screen.findByText('Seja o primeiro do ranking!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Voltar/ }))
     expect(screen.getByRole('button', { name: 'Começar' })).toBeInTheDocument()
   })
 })

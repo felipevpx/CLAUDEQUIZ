@@ -1,11 +1,15 @@
 import { useCallback, useReducer, useState } from 'react'
 import { Footer } from './components/Footer'
+import { LeaderboardScreen } from './components/LeaderboardScreen'
 import { QuestionScreen } from './components/QuestionScreen'
 import { ResultScreen } from './components/ResultScreen'
+import { SaveScoreForm, type Submission } from './components/SaveScoreForm'
 import { StartScreen } from './components/StartScreen'
 import questionsBank from './data/questions.json'
+import { countCorrect } from './lib/scoring'
 import { selectQuestions } from './lib/selectQuestions'
 import { getBestScore, getRecentIds, pushRecentIds, updateBestScore } from './lib/storage'
+import { isLeaderboardEnabled } from './lib/supabase'
 import { currentQuestion, initialState, quizReducer } from './state/quizReducer'
 import type { Question } from './types/quiz'
 
@@ -16,14 +20,25 @@ interface Props {
 export default function App({ bank = questionsBank as Question[] }: Props) {
   const [state, dispatch] = useReducer(quizReducer, initialState)
   const [record, setRecord] = useState({ best: 0, isNew: false })
+  const [submission, setSubmission] = useState<Submission | null>(null)
+  const [leaderboardEnabled] = useState(isLeaderboardEnabled)
 
   const newMatch = useCallback(() => selectQuestions(bank, { recentIds: getRecentIds() }), [bank])
 
-  const start = useCallback(() => dispatch({ type: 'START', questions: newMatch() }), [newMatch])
-  const restart = useCallback(
-    () => dispatch({ type: 'RESTART', questions: newMatch() }),
-    [newMatch],
-  )
+  const start = useCallback(() => {
+    setSubmission(null)
+    dispatch({ type: 'START', questions: newMatch() })
+  }, [newMatch])
+
+  const restart = useCallback(() => {
+    setSubmission(null)
+    dispatch({ type: 'RESTART', questions: newMatch() })
+  }, [newMatch])
+
+  const home = useCallback(() => {
+    setSubmission(null)
+    dispatch({ type: 'HOME' })
+  }, [])
 
   const onAnswer = useCallback(
     (answer: boolean, timeRemaining: number) => dispatch({ type: 'ANSWER', answer, timeRemaining }),
@@ -43,12 +58,24 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
     dispatch({ type: 'NEXT' })
   }, [state.currentIndex, state.questions, state.score, state.screen])
 
+  const showLeaderboard = useCallback(() => dispatch({ type: 'SHOW_LEADERBOARD' }), [])
+
+  const onSubmitted = useCallback((s: Submission) => {
+    setSubmission(s)
+    dispatch({ type: 'SCORE_SUBMITTED', entryId: s.entryId })
+  }, [])
+
   const question = currentQuestion(state)
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-6 sm:pt-12">
       <main className="flex-1">
-        {state.screen === 'idle' && <StartScreen onStart={start} />}
+        {state.screen === 'idle' && (
+          <StartScreen
+            onStart={start}
+            onShowLeaderboard={leaderboardEnabled ? showLeaderboard : undefined}
+          />
+        )}
 
         {(state.screen === 'question' || state.screen === 'feedback') && question && (
           <QuestionScreen
@@ -72,7 +99,26 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
             bestScore={record.best}
             isNewRecord={record.isNew}
             onRestart={restart}
-            onHome={() => dispatch({ type: 'HOME' })}
+            onHome={home}
+            onShowLeaderboard={leaderboardEnabled ? showLeaderboard : undefined}
+            saveScoreSlot={
+              leaderboardEnabled ? (
+                <SaveScoreForm
+                  score={state.score}
+                  correctCount={countCorrect(state.answers)}
+                  submission={submission}
+                  onSubmitted={onSubmitted}
+                  onShowLeaderboard={showLeaderboard}
+                />
+              ) : null
+            }
+          />
+        )}
+
+        {state.screen === 'leaderboard' && (
+          <LeaderboardScreen
+            highlightId={state.submittedEntryId}
+            onBack={() => dispatch({ type: 'BACK' })}
           />
         )}
       </main>
