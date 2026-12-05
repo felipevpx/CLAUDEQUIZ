@@ -1,0 +1,326 @@
+[
+  {
+    "id": "tmp001",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 1 do nível iniciante.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp002",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 2 do nível iniciante.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp003",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 3 do nível iniciante.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp004",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 4 do nível iniciante.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp005",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 5 do nível iniciante.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp006",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 6 do nível iniciante.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp007",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 7 do nível iniciante.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp008",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 8 do nível iniciante.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp009",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 9 do nível iniciante.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp010",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 10 do nível iniciante.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp011",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 11 do nível iniciante.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp012",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 12 do nível iniciante.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp013",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 1 do nível intermediario.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp014",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 2 do nível intermediario.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp015",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 3 do nível intermediario.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp016",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 4 do nível intermediario.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp017",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 5 do nível intermediario.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp018",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 6 do nível intermediario.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp019",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 7 do nível intermediario.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp020",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 8 do nível intermediario.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp021",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 9 do nível intermediario.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp022",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 10 do nível intermediario.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp023",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 11 do nível intermediario.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp024",
+    "level": "intermediario",
+    "category": "uso-basico",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 12 do nível intermediario.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp025",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 1 do nível avancado.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp026",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 2 do nível avancado.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp027",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 3 do nível avancado.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp028",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 4 do nível avancado.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp029",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 5 do nível avancado.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp030",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 6 do nível avancado.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp031",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 7 do nível avancado.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp032",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 8 do nível avancado.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp033",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 9 do nível avancado.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp034",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 10 do nível avancado.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp035",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 11 do nível avancado.",
+    "answer": true,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "tmp036",
+    "level": "avancado",
+    "category": "avancado",
+    "statement": "[PROVISÓRIA] Afirmação de exemplo 12 do nível avancado.",
+    "answer": false,
+    "explanation": "[PROVISÓRIA] Explicação de exemplo: será substituída pelo banco definitivo na Fase 8.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  }
+]
