@@ -1,0 +1,95 @@
+/**
+ * Termos bloqueados em nicknames (PT-BR + EN), já normalizados: minúsculas, sem acento.
+ * Comparação feita por src/lib/nickname.ts após normalizar o nickname (acentos e leet).
+ * Moderação complementar: remoção manual pelo painel do Supabase.
+ */
+
+/** Bloqueados em qualquer parte do nickname ("xfuckx", "porra123"). Só termos que não
+ *  aparecem dentro de palavras comuns. */
+export const BLOCK_ANYWHERE: readonly string[] = [
+  'arrombad',
+  'buceta',
+  'boceta',
+  'caralho',
+  'cuzao',
+  'fodase',
+  'foder',
+  'punheta',
+  'xoxota',
+  'xereca',
+  'vagabunda',
+  'porra',
+  'merda',
+  'filhodaputa',
+  'filhadaputa',
+  'fuck',
+  'shit',
+  'cunt',
+  'bitch',
+  'whore',
+  'asshole',
+  'motherfucker',
+  'faggot',
+  'nigger',
+  'nigga',
+  'hitler',
+]
+
+/** Bloqueados só como palavra inteira, separada por espaço, "_", "-", "." ou números.
+ *  Evita falsos positivos: "puta" em "computador", "rola" em "Carolaine",
+ *  "viado" em "desviado", "ass" em "Assis", "cu" em "cuca". */
+export const BLOCK_WHOLE_WORD: readonly string[] = [
+  // PT-BR
+  'babaca',
+  'bct',
+  'bosta',
+  'cacete',
+  'corno',
+  'cu',
+  'desgracado',
+  'escroto',
+  'fdp',
+  'foda',
+  'fudido',
+  'idiota',
+  'imbecil',
+  'otario',
+  'pau',
+  'pica',
+  'piranha',
+  'puta',
+  'puto',
+  'retardado',
+  'rola',
+  'safado',
+  'vadia',
+  'viado',
+  'macaco',
+  'crioulo',
+  'sapatao',
+  'traveco',
+  'bixa',
+  'bicha',
+  'pqp',
+  'vsf',
+  'tnc',
+  'krl',
+  'prr',
+  // EN
+  'ass',
+  'bastard',
+  'cock',
+  'dick',
+  'fag',
+  'penis',
+  'porn',
+  'pussy',
+  'retard',
+  'slut',
+  'tits',
+  'twat',
+  'wtf',
+  // Extremismo
+  'nazi',
+  'kkk',
+]
