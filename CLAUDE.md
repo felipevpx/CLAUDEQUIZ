@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This repository is **pre-implementation**. The only source of truth is [quiz-claude-code.prd.md](quiz-claude-code.prd.md): a PRD (in Portuguese) for a public True/False quiz web app about Claude Code, with a global leaderboard. Read the relevant PRD section before implementing anything; follow its implementation order (section 11) and its acceptance checklist (section 10). When the code diverges from the PRD on purpose, update the PRD in the same change.
+The spec is [quiz-claude-code.prd.md](quiz-claude-code.prd.md): a PRD (in Portuguese) for a public True/False quiz web app about Claude Code, with a global leaderboard. Read the relevant PRD section before implementing anything; follow its implementation order (section 11) and its acceptance checklist (section 10). When the code diverges from the PRD on purpose, update the PRD in the same change.
 
 All user-facing text is **PT-BR**. Technical terms stay in English (hooks, MCP, slash commands, etc.).
 
-## Commands (as specified by the PRD, once scaffolded)
+## Commands
 
 ```bash
 npm run dev            # Vite dev server
@@ -17,17 +17,19 @@ npm run preview
 npm run test           # Vitest
 npx vitest run src/lib/scoring.test.ts      # single test file
 npx vitest run -t "nome do teste"           # single test by name
-npm run lint
+npm run lint           # oxlint --deny-warnings
+npm run format         # prettier
 
 supabase start && supabase db reset         # local Supabase with migrations applied
 supabase db push                            # apply migrations to the linked project
 ```
 
-Update this section if the actual scripts differ after scaffolding.
+Node.js is a portable install at `%LOCALAPPDATA%
+odejs` (on the user PATH). A shell started before the install may need it prepended: `export PATH="/c/Users/FELIPE LOJA/AppData/Local/nodejs:$PATH"`.
 
 ## Architecture (the big picture)
 
-**Stack:** React + Vite + TypeScript (strict) + Tailwind SPA on Vercel. Supabase (Postgres) is used **only** for the leaderboard.
+**Stack:** React 19 + Vite 8 + TypeScript 7 (strict) + Tailwind v4 SPA on Vercel. Theme tokens live in `@theme` in `src/index.css` (there is no `tailwind.config.js`); use classes like `bg-surface`, `text-accent`, `text-on-accent`. Supabase (Postgres) is used **only** for the leaderboard.
 
 **Game flow is a pure reducer state machine** (`src/state/quizReducer.ts`), with screens `idle → question → feedback → … → result`, plus `leaderboard` reachable from `idle` and `result` (`BACK` returns to the previous screen and preserves the match result). There is no router. Key rules:
 - Randomness lives outside the reducer: `selectQuestions()` picks the 10 questions and passes them in the `START`/`RESTART` payload.

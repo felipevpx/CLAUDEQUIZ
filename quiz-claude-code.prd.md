@@ -180,11 +180,11 @@ Nenhum dado pessoal é enviado ao analytics (o nickname **não** vai nos eventos
 ## 5. Arquitetura técnica
 
 ### 5.1 Stack
-- **React 18+** com **TypeScript** (modo `strict`)
+- **React 19** com **TypeScript 7** (modo `strict`)
 - **Vite** (build)
-- **Tailwind CSS** (estilo)
+- **Tailwind CSS v4** (estilo; tokens definidos via `@theme` em `src/index.css`, sem `tailwind.config.js`)
 - **Vitest** + **React Testing Library** (testes)
-- **ESLint** + **Prettier**
+- **oxlint** (linter padrão do template Vite atual, compatível com as regras do ESLint) + **Prettier**
 - **@vercel/analytics**
 - **@supabase/supabase-js** v2 (carregado sob demanda)
 - **Supabase CLI** para migrations (`supabase/migrations/`)
@@ -241,7 +241,6 @@ Nenhum dado pessoal é enviado ao analytics (o nickname **não** vai nos eventos
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
-├── tailwind.config.js
 └── README.md
 ```
 
@@ -501,7 +500,7 @@ Gerar também o arquivo `docs/questions-review.md`: uma tabela com ID, nível, a
 ### 7.1 Diretrizes visuais (dark mode + laranja Anthropic)
 Tema **escuro único** (sem alternância claro/escuro no MVP), moderno e limpo, com o laranja como cor de destaque.
 
-**Paleta (definir como tokens no `tailwind.config.js`):**
+**Paleta (tokens `@theme` em `src/index.css`, ex.: `bg-surface`, `text-accent`):**
 | Token | Hex | Uso |
 |---|---|---|
 | `bg` | `#141413` | fundo da página |
@@ -705,7 +704,7 @@ Navegador ──HTTPS──▶ Vercel (SPA estática + Vercel Analytics)
 
 ## 11. Plano de implementação sugerido (para o Claude Code)
 
-1. **Setup:** criar o projeto Vite React-TS, configurar Tailwind, ESLint, Prettier e Vitest.
+1. **Setup:** criar o projeto Vite React-TS, configurar Tailwind v4, oxlint, Prettier e Vitest.
 2. **Tipos e dados:** `types/quiz.ts`; `questions.json` com 6 perguntas provisórias (2 por nível) para desenvolver.
 3. **Lógica pura + testes:** `selectQuestions`, `scoring`, `quizReducer`, `storage`.
 4. **Hooks:** `useTimer`, `useKeyboardShortcuts` + testes.
