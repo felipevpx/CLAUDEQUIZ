@@ -6,6 +6,8 @@ import { ResultScreen } from './components/ResultScreen'
 import { SaveScoreForm, type Submission } from './components/SaveScoreForm'
 import { StartScreen } from './components/StartScreen'
 import questionsBank from './data/questions.json'
+import { trackEvent } from './lib/analytics'
+import type { LeaderboardTab } from './lib/leaderboard'
 import { countCorrect } from './lib/scoring'
 import { selectQuestions } from './lib/selectQuestions'
 import { getBestScore, getRecentIds, pushRecentIds, updateBestScore } from './lib/storage'
@@ -27,11 +29,14 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
 
   const start = useCallback(() => {
     setSubmission(null)
+    trackEvent('quiz_start')
     dispatch({ type: 'START', questions: newMatch() })
   }, [newMatch])
 
   const restart = useCallback(() => {
     setSubmission(null)
+    trackEvent('play_again')
+    trackEvent('quiz_start')
     dispatch({ type: 'RESTART', questions: newMatch() })
   }, [newMatch])
 
@@ -40,11 +45,41 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
     dispatch({ type: 'HOME' })
   }, [])
 
+  const question = currentQuestion(state)
+
   const onAnswer = useCallback(
-    (answer: boolean, timeRemaining: number) => dispatch({ type: 'ANSWER', answer, timeRemaining }),
+    (answer: boolean, timeRemaining: number) => {
+      if (state.screen !== 'question' || !question) return
+      trackEvent('question_answered', {
+        questionId: question.id,
+        level: question.level,
+        correct: answer === question.answer,
+        timedOut: false,
+      })
+      dispatch({ type: 'ANSWER', answer, timeRemaining })
+    },
+    [question, state.screen],
+  )
+
+  const onTimeout = useCallback(() => {
+    if (state.screen !== 'question' || !question) return
+    trackEvent('question_answered', {
+      questionId: question.id,
+      level: question.level,
+      correct: false,
+      timedOut: true,
+    })
+    dispatch({ type: 'TIMEOUT' })
+  }, [question, state.screen])
+
+  const onLearnMore = useCallback(
+    (questionId: string) => trackEvent('learn_more_click', { questionId }),
     [],
   )
-  const onTimeout = useCallback(() => dispatch({ type: 'TIMEOUT' }), [])
+  const onTabView = useCallback(
+    (tab: LeaderboardTab) => trackEvent('leaderboard_view', { tab }),
+    [],
+  )
 
   const onNext = useCallback(() => {
     const isLast = state.currentIndex + 1 >= state.questions.length
@@ -54,18 +89,21 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
       const isNew = updateBestScore(state.score)
       setRecord({ best: Math.max(previousBest, state.score), isNew })
       pushRecentIds(state.questions.map((q) => q.id))
+      trackEvent('quiz_complete', { score: state.score, correctCount: countCorrect(state.answers) })
     }
     dispatch({ type: 'NEXT' })
-  }, [state.currentIndex, state.questions, state.score, state.screen])
+  }, [state.answers, state.currentIndex, state.questions, state.score, state.screen])
 
   const showLeaderboard = useCallback(() => dispatch({ type: 'SHOW_LEADERBOARD' }), [])
 
-  const onSubmitted = useCallback((s: Submission) => {
-    setSubmission(s)
-    dispatch({ type: 'SCORE_SUBMITTED', entryId: s.entryId })
-  }, [])
-
-  const question = currentQuestion(state)
+  const onSubmitted = useCallback(
+    (s: Submission) => {
+      setSubmission(s)
+      trackEvent('score_submitted', { score: state.score, rank: s.rank })
+      dispatch({ type: 'SCORE_SUBMITTED', entryId: s.entryId })
+    },
+    [state.score],
+  )
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-6 sm:pt-12">
@@ -88,6 +126,7 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
             onAnswer={onAnswer}
             onTimeout={onTimeout}
             onNext={onNext}
+            onLearnMore={onLearnMore}
           />
         )}
 
@@ -119,6 +158,7 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
           <LeaderboardScreen
             highlightId={state.submittedEntryId}
             onBack={() => dispatch({ type: 'BACK' })}
+            onTabView={onTabView}
           />
         )}
       </main>

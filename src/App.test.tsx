@@ -1,6 +1,9 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import App from './App'
+import { trackEvent } from './lib/analytics'
 import { makeBank } from './test/factories'
+
+vi.mock('./lib/analytics', () => ({ trackEvent: vi.fn() }))
 
 // Nenhum teste deste arquivo deve acessar a rede.
 vi.mock('./lib/leaderboard', async (importOriginal) => {
@@ -161,5 +164,36 @@ describe('App: ranking', () => {
     expect(await screen.findByText('Seja o primeiro do ranking!')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Voltar/ }))
     expect(screen.getByRole('button', { name: 'Começar' })).toBeInTheDocument()
+  })
+})
+
+describe('App: analytics', () => {
+  beforeEach(() => vi.mocked(trackEvent).mockClear())
+
+  it('dispara os eventos da partida (sem dados pessoais)', () => {
+    startGame()
+    expect(trackEvent).toHaveBeenCalledWith('quiz_start')
+    const q = currentQuestion()
+    fireEvent.click(answerButton(q.answer ? 'Verdadeiro' : 'Falso'))
+    expect(trackEvent).toHaveBeenCalledWith('question_answered', {
+      questionId: q.id,
+      level: q.level,
+      correct: true,
+      timedOut: false,
+    })
+    fireEvent.click(screen.getByRole('link', { name: /Documentação/ }))
+    expect(trackEvent).toHaveBeenCalledWith('learn_more_click', { questionId: q.id })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    for (let i = 1; i < 10; i++) {
+      fireEvent.keyDown(window, { key: 'v' })
+      fireEvent.keyDown(document.body, { key: 'Enter' })
+    }
+    expect(trackEvent).toHaveBeenCalledWith(
+      'quiz_complete',
+      expect.objectContaining({ score: expect.any(Number) }),
+    )
+    expect(
+      vi.mocked(trackEvent).mock.calls.filter(([n]) => n === 'question_answered'),
+    ).toHaveLength(10)
   })
 })
