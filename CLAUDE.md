@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project status
+
+This repository is **pre-implementation**. The only source of truth is [quiz-claude-code.prd.md](quiz-claude-code.prd.md): a PRD (in Portuguese) for a public True/False quiz web app about Claude Code, with a global leaderboard. Read the relevant PRD section before implementing anything; follow its implementation order (section 11) and its acceptance checklist (section 10). When the code diverges from the PRD on purpose, update the PRD in the same change.
+
+All user-facing text is **PT-BR**. Technical terms stay in English (hooks, MCP, slash commands, etc.).
+
+## Commands (as specified by the PRD, once scaffolded)
+
+```bash
+npm run dev            # Vite dev server
+npm run build          # tsc -b && vite build (fails on type errors)
+npm run preview
+npm run test           # Vitest
+npx vitest run src/lib/scoring.test.ts      # single test file
+npx vitest run -t "nome do teste"           # single test by name
+npm run lint
+
+supabase start && supabase db reset         # local Supabase with migrations applied
+supabase db push                            # apply migrations to the linked project
+```
+
+Update this section if the actual scripts differ after scaffolding.
+
+## Architecture (the big picture)
+
+**Stack:** React + Vite + TypeScript (strict) + Tailwind SPA on Vercel. Supabase (Postgres) is used **only** for the leaderboard.
+
+**Game flow is a pure reducer state machine** (`src/state/quizReducer.ts`), with screens `idle → question → feedback → … → result`, plus `leaderboard` reachable from `idle` and `result` (`BACK` returns to the previous screen and preserves the match result). There is no router. Key rules:
+- Randomness lives outside the reducer: `selectQuestions()` picks the 10 questions and passes them in the `START`/`RESTART` payload.
+- `ANSWER`/`TIMEOUT` are ignored outside the `question` screen (guards against a double click racing the timer).
+- `submittedEntryId` in state prevents saving the same match to the leaderboard twice.
+
+**Question selection** (`src/lib/selectQuestions.ts`): stratified at 3 iniciante / 4 intermediario / 3 avancado, shuffled, with 4–6 "true" answers per match (re-roll up to 20 times), and it deprioritizes IDs seen recently (`localStorage`).
+
+**Scoring** (`src/lib/scoring.ts`): correct = `100 + round(50 * timeRemaining / 20)`; wrong or timeout = 0; max 1500. The DB `check` constraint (`score between correct_count*100 and correct_count*150`) mirrors this formula: **change both together**.
+
+**Timer** (`useTimer`): wall-clock based (not tick counting), 20 s, pauses on `visibilitychange`, and is stopped during feedback.
+
+**Question bank** (`src/data/questions.json`): bundled at build time, 60 questions (20 per level), each with a `sourceUrl` to the official Claude Code docs. `validateQuestions.test.ts` enforces the schema and balance rules in PRD §6.5. Content rules are in PRD §6.1: verify facts against the current docs, and avoid volatile facts (prices, limits, versions). Every content change must regenerate `docs/questions-review.md` for human review.
+
+**Leaderboard / Supabase** (`supabase/migrations/`, `src/lib/supabase.ts`, `src/lib/leaderboard.ts`):
+- The client only ever uses the `anon` key. RLS allows `select` only. **All writes go through the `submit_score` RPC** (`security definer`), which validates input and rate-limits. Never add an insert policy.
+- Reads go through the `leaderboard_all` / `leaderboard_week` views (`security_invoker = true`), which expose a `position` column.
+- `@supabase/supabase-js` must be **dynamically imported** (bundle budget < 150 KB gzip).
+- **The quiz must work with Supabase down or with the env vars missing**: hide the ranking UI when `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are absent, and never let a leaderboard error block gameplay.
+- Nickname validation (3–20 chars, an allowed character set, a blocklist) exists both in `src/lib/nickname.ts` and in the DB `check`: keep them in sync.
+- Do not create Supabase or Vercel projects yourself; provide the migrations, `.env.example` and README steps.
+
+**Analytics:** `@vercel/analytics` custom events go through `src/lib/analytics.ts` (event list in PRD RF-08). Never send the nickname.
+
+## Visual and brand constraints
+
+- Dark theme only. Use the tokens in PRD §7.1 (accent orange `#D97757`).
+- **Text on orange buttons must be dark (`#141413`)**: white on `#D97757` fails WCAG AA.
+- Feedback states always pair color with an icon and text.
+- Do not use Anthropic or Claude logos, the Claude symbol, or proprietary fonts. Keep the "projeto não oficial" disclaimer in the footer.
