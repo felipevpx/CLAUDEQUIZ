@@ -101,3 +101,53 @@ describe('LeaderboardScreen', () => {
     expect(onBack).toHaveBeenCalled()
   })
 })
+
+describe('LeaderboardScreen: abas acessíveis por teclado', () => {
+  beforeEach(() => {
+    vi.mocked(fetchLeaderboard).mockReset()
+    vi.mocked(fetchLeaderboard).mockResolvedValue([entry(1)])
+  })
+
+  it('só a aba ativa entra na ordem do Tab e o painel é rotulado por ela', async () => {
+    render(<LeaderboardScreen onBack={vi.fn()} />)
+    await screen.findByText('jogador1')
+    const geral = screen.getByRole('tab', { name: 'Geral' })
+    const semana = screen.getByRole('tab', { name: 'Últimos 7 dias' })
+    expect(geral).toHaveAttribute('tabindex', '0')
+    expect(semana).toHaveAttribute('tabindex', '-1')
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', geral.id)
+  })
+
+  it('setas, Home e End trocam de aba e movem o foco', async () => {
+    render(<LeaderboardScreen onBack={vi.fn()} />)
+    await screen.findByText('jogador1')
+    const geral = screen.getByRole('tab', { name: 'Geral' })
+    const semana = screen.getByRole('tab', { name: 'Últimos 7 dias' })
+
+    fireEvent.keyDown(geral, { key: 'ArrowRight' })
+    expect(semana).toHaveAttribute('aria-selected', 'true')
+    expect(semana).toHaveFocus()
+    expect(fetchLeaderboard).toHaveBeenLastCalledWith('week')
+
+    fireEvent.keyDown(semana, { key: 'ArrowRight' }) // volta ao início (circular)
+    expect(geral).toHaveAttribute('aria-selected', 'true')
+    expect(geral).toHaveFocus()
+
+    fireEvent.keyDown(geral, { key: 'ArrowLeft' }) // circular para o fim
+    expect(semana).toHaveFocus()
+
+    fireEvent.keyDown(semana, { key: 'Home' })
+    expect(geral).toHaveFocus()
+    fireEvent.keyDown(geral, { key: 'End' })
+    expect(semana).toHaveFocus()
+    await screen.findByText('jogador1')
+  })
+
+  it('outras teclas não trocam de aba', async () => {
+    render(<LeaderboardScreen onBack={vi.fn()} />)
+    await screen.findByText('jogador1')
+    const geral = screen.getByRole('tab', { name: 'Geral' })
+    fireEvent.keyDown(geral, { key: 'a' })
+    expect(geral).toHaveAttribute('aria-selected', 'true')
+  })
+})

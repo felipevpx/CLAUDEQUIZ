@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
   fetchLeaderboard,
   friendlyMessage,
@@ -31,6 +31,7 @@ export function LeaderboardScreen({ highlightId, onBack, onTabView }: Props) {
   const [load, setLoad] = useState<Load>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const tabRefs = useRef<Partial<Record<LeaderboardTab, HTMLButtonElement | null>>>({})
 
   useEffect(() => headingRef.current?.focus(), [])
 
@@ -72,6 +73,35 @@ export function LeaderboardScreen({ highlightId, onBack, onTabView }: Props) {
     [tab],
   )
 
+  // Padrão WAI-ARIA de abas: setas/Home/End movem o foco e ativam a aba;
+  // só a aba ativa fica na ordem do Tab (roving tabindex).
+  const onTabKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLDivElement>) => {
+      const index = TABS.findIndex((t) => t.id === tab)
+      const last = TABS.length - 1
+      const target =
+        e.key === 'ArrowRight'
+          ? index === last
+            ? 0
+            : index + 1
+          : e.key === 'ArrowLeft'
+            ? index === 0
+              ? last
+              : index - 1
+            : e.key === 'Home'
+              ? 0
+              : e.key === 'End'
+                ? last
+                : null
+      if (target === null) return
+      e.preventDefault()
+      const next = TABS[target].id
+      selectTab(next)
+      tabRefs.current[next]?.focus()
+    },
+    [tab, selectTab],
+  )
+
   return (
     <section className={card} aria-labelledby="leaderboard-title">
       <div className="flex items-center justify-between gap-3">
@@ -96,14 +126,20 @@ export function LeaderboardScreen({ highlightId, onBack, onTabView }: Props) {
         role="tablist"
         aria-label="Período do ranking"
         className="mt-5 flex gap-2 rounded-xl bg-surface-2 p-1"
+        onKeyDown={onTabKeyDown}
       >
         {TABS.map((t) => (
           <button
             key={t.id}
+            ref={(el) => {
+              tabRefs.current[t.id] = el
+            }}
+            id={`leaderboard-tab-${t.id}`}
             type="button"
             role="tab"
             aria-selected={tab === t.id}
             aria-controls="leaderboard-panel"
+            tabIndex={tab === t.id ? 0 : -1}
             onClick={() => selectTab(t.id)}
             className={`min-h-11 flex-1 rounded-lg px-3 text-sm font-semibold transition-colors ${
               tab === t.id ? 'bg-accent text-on-accent' : 'text-text-muted hover:text-text'
@@ -117,6 +153,7 @@ export function LeaderboardScreen({ highlightId, onBack, onTabView }: Props) {
       <div
         id="leaderboard-panel"
         role="tabpanel"
+        aria-labelledby={`leaderboard-tab-${tab}`}
         className="mt-5"
         aria-busy={load.status === 'loading'}
       >
