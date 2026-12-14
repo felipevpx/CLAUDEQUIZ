@@ -11,3 +11,7 @@ coverage/
 !.vscode/extensions.json
 *.log
 supabase/.temp/
+
+# Claude Code: arquivos pessoais/locais (as skills em .claude/skills/ são versionadas)
+.claude/settings.local.json
+.claude/worktrees/

@@ -122,6 +122,14 @@ describe('quizReducer', () => {
     expect(quizReducer(s, { type: 'SHOW_LEADERBOARD' })).toBe(s)
   })
 
+  it('SCORE_SUBMITTED vale com o ranking aberto a partir do resultado', () => {
+    const lb = quizReducer(finished(), { type: 'SHOW_LEADERBOARD' })
+    const s = quizReducer(lb, { type: 'SCORE_SUBMITTED', entryId: 'e9' })
+    expect(s.submittedEntryId).toBe('e9')
+    const fromIdle = quizReducer(initialState, { type: 'SHOW_LEADERBOARD' })
+    expect(quizReducer(fromIdle, { type: 'SCORE_SUBMITTED', entryId: 'x' })).toBe(fromIdle)
+  })
+
   it('SCORE_SUBMITTED só vale uma vez e só no resultado', () => {
     const once = quizReducer(finished(), { type: 'SCORE_SUBMITTED', entryId: 'e1' })
     expect(quizReducer(once, { type: 'SCORE_SUBMITTED', entryId: 'e2' }).submittedEntryId).toBe(

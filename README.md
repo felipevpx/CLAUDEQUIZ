@@ -26,7 +26,9 @@ npm run dev          # http://localhost:5173
 | `npx vitest run src/lib/scoring.test.ts` | Roda um arquivo de teste |
 | `npm run lint` | Lint (oxlint) |
 | `npm run format` | Formata com Prettier |
+| `npm run preflight` | Lint + formatação + testes + build (tudo que o CI roda) |
 | `npm run build:questions` | Regera `src/data/questions.json` e `docs/questions-review.md` |
+| `npm run build:og` | Regera a imagem de compartilhamento `public/og-image.png` a partir do SVG |
 
 Sem o arquivo `.env.local`, os botões de ranking ficam ocultos e o jogo funciona sem ele.
 
@@ -65,8 +67,9 @@ O Supabase pausa projetos gratuitos que ficam 7 dias sem uso. O workflow opciona
 1. Envie o repositório para o GitHub.
 2. Na Vercel, clique em **Add New → Project** e importe o repositório. O preset **Vite** é detectado automaticamente; as configurações ficam em [`vercel.json`](vercel.json).
 3. Em **Settings → Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` para **Production** e **Preview**.
-4. Em **Analytics**, habilite o **Vercel Analytics**. Os eventos não usam cookies e não incluem dados pessoais, nem o nickname.
-5. Faça o deploy. Cada push na `main` publica em produção, e cada pull request ganha uma URL de preview.
+4. (Opcional) Se usar um **domínio próprio**, adicione também `VITE_SITE_URL` (ex.: `https://quiz.seudominio.com.br`). Sem ela, as imagens de compartilhamento usam o domínio de produção da Vercel automaticamente.
+5. Em **Analytics**, habilite o **Vercel Analytics**. Os eventos não usam cookies e não incluem dados pessoais, nem o nickname.
+6. Faça o deploy. Cada push na `main` publica em produção, e cada pull request ganha uma URL de preview.
 
 O `vercel.json` também define cabeçalhos de segurança (CSP restrita a `'self'`, Supabase e Vercel Analytics) e cache longo para `/assets`.
 

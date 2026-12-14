@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import App from './App'
 import { trackEvent } from './lib/analytics'
+import { countEntries, submitScore } from './lib/leaderboard'
 import { makeBank } from './test/factories'
 
 vi.mock('./lib/analytics', () => ({ trackEvent: vi.fn() }))
@@ -195,5 +196,73 @@ describe('App: analytics', () => {
     expect(
       vi.mocked(trackEvent).mock.calls.filter(([n]) => n === 'question_answered'),
     ).toHaveLength(10)
+  })
+})
+
+function playAllTrue() {
+  for (let i = 0; i < 10; i++) {
+    fireEvent.keyDown(window, { key: 'v' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+  }
+}
+
+describe('App: regressões da revisão de código', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://exemplo.supabase.co')
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon')
+    vi.mocked(trackEvent).mockClear()
+  })
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('uma partida nova não herda o envio ao ranking da partida anterior', async () => {
+    let resolve!: (v: { id: string; rank: number }) => void
+    vi.mocked(submitScore).mockReturnValueOnce(new Promise((r) => (resolve = r)))
+    vi.mocked(countEntries).mockResolvedValue(100)
+    render(<App bank={bank} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    playAllTrue()
+    fireEvent.change(screen.getByLabelText('Nickname'), { target: { value: 'ana.dev' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+    // Joga de novo antes de o servidor responder
+    fireEvent.click(screen.getByRole('button', { name: 'Jogar novamente' }))
+    await act(async () => resolve({ id: 'antiga', rank: 7 }))
+    playAllTrue()
+    expect(screen.queryByRole('button', { name: 'Salvo ✓' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled()
+    expect(trackEvent).not.toHaveBeenCalledWith('score_submitted', expect.anything())
+  })
+
+  it('o envio concluído com o ranking aberto vale para a partida e destaca a linha', async () => {
+    let resolve!: (v: { id: string; rank: number }) => void
+    vi.mocked(submitScore).mockReturnValueOnce(new Promise((r) => (resolve = r)))
+    vi.mocked(countEntries).mockResolvedValue(100)
+    render(<App bank={bank} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    playAllTrue()
+    fireEvent.change(screen.getByLabelText('Nickname'), { target: { value: 'ana.dev' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+    fireEvent.click(screen.getByRole('button', { name: /^🏆 Ranking/ }))
+    await act(async () => resolve({ id: 'minha', rank: 3 }))
+    fireEvent.click(screen.getByRole('button', { name: /Voltar/ }))
+    expect(await screen.findByText(/Você ficou em/)).toHaveTextContent('#3')
+    expect(trackEvent).toHaveBeenCalledWith('score_submitted', expect.objectContaining({ rank: 3 }))
+  })
+
+  it('tempo esgotado no mesmo instante de um clique registra a resposta uma única vez', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App bank={bank} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+      act(() => {
+        vi.advanceTimersByTime(20_200) // dispara o TIMEOUT...
+        fireEvent.click(answerButton('Verdadeiro')) // ...e o clique chega antes da nova renderização
+      })
+      const answered = vi.mocked(trackEvent).mock.calls.filter(([n]) => n === 'question_answered')
+      expect(answered).toHaveLength(1)
+      expect(answered[0][1]).toMatchObject({ timedOut: true, correct: false })
+      expect(screen.getByTestId('feedback')).toHaveAttribute('data-variant', 'timeout')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

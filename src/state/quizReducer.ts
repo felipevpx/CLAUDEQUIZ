@@ -90,9 +90,15 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       if (state.screen !== 'leaderboard') return state
       return { ...state, screen: state.previousScreen ?? 'idle', previousScreen: null }
 
-    case 'SCORE_SUBMITTED':
-      if (state.screen !== 'result' || state.submittedEntryId) return state
+    case 'SCORE_SUBMITTED': {
+      // Aceito no resultado ou no ranking aberto a partir dele (o envio pode terminar
+      // depois que o jogador abriu o ranking). A partida é a mesma nos dois casos.
+      const sameMatch =
+        state.screen === 'result' ||
+        (state.screen === 'leaderboard' && state.previousScreen === 'result')
+      if (!sameMatch || state.submittedEntryId) return state
       return { ...state, submittedEntryId: action.entryId }
+    }
 
     default:
       return state

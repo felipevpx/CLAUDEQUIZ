@@ -19,6 +19,8 @@ npx vitest run src/lib/scoring.test.ts      # single test file
 npx vitest run -t "nome do teste"           # single test by name
 npm run lint           # oxlint --deny-warnings
 npm run format         # prettier (format:check in CI)
+npm run preflight      # lint + format:check + test + build (used by the code-reviewer skill)
+npm run build:og       # public/og-image.svg → public/og-image.png (social share image)
 npm run build:questions   # scripts/questions-source.mjs → src/data/questions.json + docs/questions-review.md
 ```
 
@@ -52,7 +54,11 @@ Node.js is a portable install at `%LOCALAPPDATA%/nodejs` (on the user PATH). A s
 - Nickname length, trimming and the allowed character set (`^[A-Za-z0-9À-ÖØ-öø-ÿ _.-]+$`, explicit ranges, not `[[:alnum:]]`) exist both in `src/lib/nickname.ts` and in the DB `check`: keep them in sync. The blocklist (`src/lib/nicknameBlocklist.ts`) is client-only and has two tiers: substring terms and whole-word terms, to avoid false positives like "computador".
 - Do not create Supabase or Vercel projects yourself; provide the migrations, `.env.example` and README steps.
 
-**Analytics:** `@vercel/analytics` custom events go through `src/lib/analytics.ts` (event list in PRD RF-08). Never send the nickname.
+**Analytics:** `@vercel/analytics` custom events go through `src/lib/analytics.ts` (event list in PRD RF-08). Never send the nickname. `question_answered` is emitted from an effect over `state.answers` (one event per answer the reducer actually recorded), not from the click/timeout handlers, so a timeout racing a click is counted once.
+
+**Async results vs. match identity:** `App` keeps a `matchId` (bumped on start/restart/home). A leaderboard save that resolves after the player started another match is discarded; never let async callbacks write match-scoped state without checking it.
+
+**Open Graph:** `index.html` uses `%SITE_URL%`, replaced at build by a plugin in `vite.config.ts` (`VITE_SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → empty/relative). Social networks need the PNG (`npm run build:og`), not the SVG.
 
 ## Visual and brand constraints
 

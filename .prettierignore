@@ -4,3 +4,4 @@ coverage
 *.md
 package-lock.json
 scripts/questions-source.mjs
+.claude

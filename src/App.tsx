@@ -1,4 +1,4 @@
-import { useCallback, useReducer, useState } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Footer } from './components/Footer'
 import { LeaderboardScreen } from './components/LeaderboardScreen'
 import { QuestionScreen } from './components/QuestionScreen'
@@ -25,52 +25,61 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
   const [submission, setSubmission] = useState<Submission | null>(null)
   const [leaderboardEnabled] = useState(isLeaderboardEnabled)
 
+  // Identifica a partida atual. Respostas assíncronas do ranking que chegam depois que o
+  // jogador começou outra partida (ou voltou ao início) são descartadas.
+  const [matchId, setMatchId] = useState(0)
+  const matchIdRef = useRef(0)
+  const nextMatch = useCallback(() => {
+    matchIdRef.current += 1
+    setMatchId(matchIdRef.current)
+    setSubmission(null)
+  }, [])
+
   const newMatch = useCallback(() => selectQuestions(bank, { recentIds: getRecentIds() }), [bank])
 
   const start = useCallback(() => {
-    setSubmission(null)
+    nextMatch()
     trackEvent('quiz_start')
     dispatch({ type: 'START', questions: newMatch() })
-  }, [newMatch])
+  }, [newMatch, nextMatch])
 
   const restart = useCallback(() => {
-    setSubmission(null)
+    nextMatch()
     trackEvent('play_again')
     trackEvent('quiz_start')
     dispatch({ type: 'RESTART', questions: newMatch() })
-  }, [newMatch])
+  }, [newMatch, nextMatch])
 
   const home = useCallback(() => {
-    setSubmission(null)
+    nextMatch()
     dispatch({ type: 'HOME' })
-  }, [])
+  }, [nextMatch])
 
   const question = currentQuestion(state)
 
   const onAnswer = useCallback(
-    (answer: boolean, timeRemaining: number) => {
-      if (state.screen !== 'question' || !question) return
-      trackEvent('question_answered', {
-        questionId: question.id,
-        level: question.level,
-        correct: answer === question.answer,
-        timedOut: false,
-      })
-      dispatch({ type: 'ANSWER', answer, timeRemaining })
-    },
-    [question, state.screen],
+    (answer: boolean, timeRemaining: number) => dispatch({ type: 'ANSWER', answer, timeRemaining }),
+    [],
   )
+  const onTimeout = useCallback(() => dispatch({ type: 'TIMEOUT' }), [])
 
-  const onTimeout = useCallback(() => {
-    if (state.screen !== 'question' || !question) return
-    trackEvent('question_answered', {
-      questionId: question.id,
-      level: question.level,
-      correct: false,
-      timedOut: true,
-    })
-    dispatch({ type: 'TIMEOUT' })
-  }, [question, state.screen])
+  // question_answered sai das respostas que o reducer de fato registrou: se o tempo acaba
+  // no mesmo instante de um clique, o reducer ignora a segunda ação e o evento sai uma vez só.
+  const trackedAnswers = useRef(0)
+  useEffect(() => {
+    if (state.answers.length < trackedAnswers.current) trackedAnswers.current = 0 // nova partida
+    for (; trackedAnswers.current < state.answers.length; trackedAnswers.current++) {
+      const a = state.answers[trackedAnswers.current]
+      const q = state.questions.find((x) => x.id === a.questionId)
+      if (!q) continue
+      trackEvent('question_answered', {
+        questionId: q.id,
+        level: q.level,
+        correct: a.correct,
+        timedOut: a.userAnswer === null,
+      })
+    }
+  }, [state.answers, state.questions])
 
   const onLearnMore = useCallback(
     (questionId: string) => trackEvent('learn_more_click', { questionId }),
@@ -96,14 +105,12 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
 
   const showLeaderboard = useCallback(() => dispatch({ type: 'SHOW_LEADERBOARD' }), [])
 
-  const onSubmitted = useCallback(
-    (s: Submission) => {
-      setSubmission(s)
-      trackEvent('score_submitted', { score: state.score, rank: s.rank })
-      dispatch({ type: 'SCORE_SUBMITTED', entryId: s.entryId })
-    },
-    [state.score],
-  )
+  const onSubmitted = useCallback((forMatch: number, score: number, s: Submission) => {
+    if (forMatch !== matchIdRef.current) return // envio de uma partida que já acabou
+    setSubmission(s)
+    trackEvent('score_submitted', { score, rank: s.rank })
+    dispatch({ type: 'SCORE_SUBMITTED', entryId: s.entryId })
+  }, [])
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-6 sm:pt-12">
@@ -146,7 +153,7 @@ export default function App({ bank = questionsBank as Question[] }: Props) {
                   score={state.score}
                   correctCount={countCorrect(state.answers)}
                   submission={submission}
-                  onSubmitted={onSubmitted}
+                  onSubmitted={(s) => onSubmitted(matchId, state.score, s)}
                   onShowLeaderboard={showLeaderboard}
                 />
               ) : null
